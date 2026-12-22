@@ -684,7 +684,7 @@
     <section class="view" id="view-menu">
       <div class="section-heading"><div><h2>Menu & Harga</h2><p>Atur daftar menu yang tersedia di PA.YU Coffee.</p></div><button class="btn" onclick="openMenuModal()">＋ Tambah menu</button></div>
       <div class="panel" style="margin-bottom:16px"><div class="panel-head"><div><h2 class="panel-title">Pengaturan poin member</h2><p class="panel-subtitle">Atur nilai belanja untuk mendapatkan 1 poin. Perubahan berlaku untuk transaksi baru dan transaksi pada putaran aktif. Transaksi putaran sebelumnya tetap menjadi arsip.</p></div></div><form id="pointRateForm" class="inline-setting"><div><strong style="font-size:12px">Konversi belanja ke poin</strong><p>Masukkan kelipatan Rp1.000. Contoh: Rp1.000 = 1 poin atau Rp10.000 = 1 poin. Poin dibulatkan ke bawah dari total setelah diskon.</p></div><div class="field"><label for="pointRateInput">Setiap belanja (Rp)</label><input id="pointRateInput" type="number" min="1000" max="100000000" step="1000" value="10000" required /><small style="display:block;color:var(--muted);margin-top:5px">Minimal Rp1.000; naikkan per Rp1.000.</small></div><button class="btn" type="submit">Simpan aturan</button></form></div>
-      <div class="toolbar"><div class="search"><span class="search-icon">⌕</span><input id="menuSearch" type="search" placeholder="Cari nama menu..." /></div><select id="menuCategoryFilter" style="width:auto;min-width:145px"><option value="all">Semua kategori</option><option value="Coffee">Coffee</option><option value="Non-Coffee">Non-Coffee</option><option value="Food">Food</option></select></div>
+      <div class="toolbar"><div class="search"><span class="search-icon">⌕</span><input id="menuSearch" type="search" placeholder="Cari nama menu..." /></div><select id="menuCategoryFilter" style="width:auto;min-width:145px"><option value="all">Semua kategori</option><option value="SPECIALY">SPECIALY</option><option value="OTHERS">OTHERS</option><option value="SIGNATURE">SIGNATURE</option><option value="COFFEE MILK">COFFEE MILK</option><option value="BOTTLED">BOTTLED</option><option value="MOCKTAIL">MOCKTAIL</option><option value="SNACK">SNACK</option><option value="SWEET">SWEET</option><option value="FOOD">FOOD</option></select></div>
       <div class="menu-grid" id="menuGrid"></div>
     </section>
 
@@ -877,7 +877,7 @@
 <!-- Modal menu -->
 <div class="modal-backdrop" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle"><div class="modal"><div class="modal-head"><div><h3 id="menuModalTitle">Tambah menu</h3><p>Masukkan nama menu, kategori, dan harga jual.</p></div><button class="close-btn" onclick="closeModal('menuModal')" aria-label="Tutup">×</button></div><form id="menuForm" class="form-grid"><input type="hidden" id="menuEditId" />
   <div class="field full"><label for="menuName">Nama menu *</label><input id="menuName" required maxlength="80" placeholder="Contoh: Cafe Latte" /></div>
-  <div class="field"><label for="menuCategory">Kategori *</label><select id="menuCategory"><option>Coffee</option><option>Non-Coffee</option><option>Food</option></select></div>
+  <div class="field"><label for="menuCategory">Kategori *</label><select id="menuCategory" required><option value="">Pilih kategori</option><option value="SPECIALY">SPECIALY</option><option value="OTHERS">OTHERS</option><option value="SIGNATURE">SIGNATURE</option><option value="COFFEE MILK">COFFEE MILK</option><option value="BOTTLED">BOTTLED</option><option value="MOCKTAIL">MOCKTAIL</option><option value="SNACK">SNACK</option><option value="SWEET">SWEET</option><option value="FOOD">FOOD</option></select></div>
   <div class="field"><label for="menuPrice">Harga (Rp) *</label><input id="menuPrice" type="number" min="0" step="500" required placeholder="25000" /></div>
   <div class="field"><label for="menuEmoji">Ikon menu</label><select id="menuEmoji"><option value="☕">☕ Kopi</option><option value="🧋">🧋 Minuman</option><option value="🍵">🍵 Teh</option><option value="🥐">🥐 Roti</option><option value="🍰">🍰 Dessert</option><option value="🥪">🥪 Makanan</option></select></div>
   <div class="field"><label for="menuDescription">Deskripsi singkat</label><input id="menuDescription" maxlength="100" placeholder="Deskripsi menu" /></div>
@@ -931,12 +931,12 @@
       {id:'PYU-CX9P1D',name:'Dina Maharani',phone:'085678901234',email:'',notes:'',points:45,createdAt:todayISO()}
     ],
     menus:[
-      {id:'MENU-001',name:'Cafe Latte',category:'Coffee',price:28000,emoji:'☕',description:'Espresso dan susu creamy'},
-      {id:'MENU-002',name:'Americano',category:'Coffee',price:22000,emoji:'☕',description:'Kopi hitam dengan karakter kuat'},
-      {id:'MENU-003',name:'Palm Sugar Latte',category:'Coffee',price:30000,emoji:'🧋',description:'Latte dengan gula aren'},
-      {id:'MENU-004',name:'Matcha Latte',category:'Non-Coffee',price:29000,emoji:'🍵',description:'Matcha pilihan dengan susu'},
-      {id:'MENU-005',name:'Chocolate',category:'Non-Coffee',price:27000,emoji:'🧋',description:'Minuman cokelat lembut'},
-      {id:'MENU-006',name:'Butter Croissant',category:'Food',price:20000,emoji:'🥐',description:'Pastry renyah dan buttery'}
+      {id:'MENU-001',name:'Cafe Latte',category:'COFFEE MILK',price:28000,emoji:'☕',description:'Espresso dan susu creamy'},
+      {id:'MENU-002',name:'Americano',category:'OTHERS',price:22000,emoji:'☕',description:'Kopi hitam dengan karakter kuat'},
+      {id:'MENU-003',name:'Palm Sugar Latte',category:'SIGNATURE',price:30000,emoji:'🧋',description:'Latte dengan gula aren'},
+      {id:'MENU-004',name:'Matcha Latte',category:'OTHERS',price:29000,emoji:'🍵',description:'Matcha pilihan dengan susu'},
+      {id:'MENU-005',name:'Chocolate',category:'SWEET',price:27000,emoji:'🧋',description:'Minuman cokelat lembut'},
+      {id:'MENU-006',name:'Butter Croissant',category:'SNACK',price:20000,emoji:'🥐',description:'Pastry renyah dan buttery'}
     ],pointRate:10000,transactions:[],bannerSlots:[
       {id:'hero-main',name:'Banner Utama',description:'Area hero / paling atas halaman utama',recommended:'1920 × 760 px',image:'',fileName:''},
       {id:'promo-poster-1',name:'Poster Promo 1',description:'Ditampilkan sebagai poster pertama pada bagian Promo di index.html',recommended:'1080 × 1350 px · rasio 4:5',image:'',fileName:''},
@@ -2153,7 +2153,7 @@ window.payuAdminHydrateFromServer=async function(){
  const results=await Promise.all([request('staff/members?limit=100'),request('staff/menus'),request('staff/transactions?limit=200'),request('staff/settings'),request('public/banners'),request('staff/benefits').catch(error=>({levels:[],_error:error.message})),request('public/leaderboard?limit=1').catch(()=>({}))]);
  const oldMenus=data.menus.slice();
  data.members=(Array.isArray(results[0].members)?results[0].members:[]).map(m=>({id:String(m.member_id),backendId:Number(m.member_id),memberCode:String(m.member_code||''),name:String(m.display_name||''),phone:String(m.phone||''),email:String(m.email||''),birthday:String(m.birthday||''),domicile:String(m.domicile||''),notes:String(m.notes||''),needsActivation:Boolean(Number(m.needs_activation||0)),points:Number(m.points_balance||0),totalSpend:m.total_spend==null?null:Number(m.total_spend||0),level:String(m.level||'Bronze'),createdAt:String(m.created_at||''),isActive:Boolean(m.is_active),coupons:[],couponsLoaded:false}));
- data.menus=(Array.isArray(results[1].menus)?results[1].menus:[]).map(m=>{const old=oldMenus.find(x=>String(x.name).toLowerCase()===String(m.name).toLowerCase());return {id:String(m.id),backendId:Number(m.id),name:String(m.name||''),category:String(m.category||'Coffee'),price:Number(m.price||0),emoji:String(m.emoji||'☕'),description:String(m.description||''),isActive:Boolean(m.is_active)};});
+ data.menus=(Array.isArray(results[1].menus)?results[1].menus:[]).map(m=>{const old=oldMenus.find(x=>String(x.name).toLowerCase()===String(m.name).toLowerCase());return {id:String(m.id),backendId:Number(m.id),name:String(m.name||''),category:String(m.category||'OTHERS'),price:Number(m.price||0),emoji:String(m.emoji||'☕'),description:String(m.description||''),isActive:Boolean(m.is_active)};});
  const mapRemoteTransaction=(tx, fallbackMember=null)=>{
   const noteText=String(tx.notes||''),payMatch=noteText.match(/^Pembayaran: (Tunai|QRIS|Debit|Transfer)(?:\r?\n|$)/),notes=payMatch?noteText.replace(/^Pembayaran: (?:Tunai|QRIS|Debit|Transfer)(?:\r?\n)?/,''):noteText;
   const items=(Array.isArray(tx.items)?tx.items:[]).map(i=>({menuId:i.menu_id==null?'':String(i.menu_id),menuName:String(i.name||i.menu_name_snapshot||''),price:Number(i.unit_price||0),qty:Number(i.quantity||1),subtotal:Number(i.line_total||0)}));
